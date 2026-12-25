@@ -1,0 +1,77 @@
+name: Mac tests
+
+# Builds from the PRIVATE repo IonlyDJonVinyl/peppy-plugins-source. Read AGENTS.md first. Never add push or pull_request triggers.
+# Runs the tests of every plugin on Apple silicon, which adds up and draws with other instructions than a Windows PC.
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: "Branch, tag or commit in peppy-plugins-source", required: true }
+      only: { description: "One folder, for example Impact (empty: all)", required: false, default: "" }
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.folder }}
+    runs-on: macos-15
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { folder: Shared/Check, juce: JUCE_PATH, targets: FastLab CurveLab, run: "FastLab|CurveLab" }
+          - { folder: Equalizer, juce: EQ_JUCE_PATH, targets: equalizer_tests, run: "equalizer_tests:1/3|equalizer_tests:2/3|equalizer_tests:3/3" }
+          - { folder: RingDuck, juce: RINGDUCK_JUCE_DIR, targets: RingDuckTests, run: "RingDuckTests:1/3|RingDuckTests:2/3|RingDuckTests:3/3" }
+          - { folder: Prism, juce: JUCE_DIR, targets: PrismTests, run: "PrismTests:1/3|PrismTests:2/3|PrismTests:3/3" }
+          - { folder: Impact, juce: IMPACT_JUCE_DIR, targets: ImpactDspTests, run: "ImpactDspTests:1/3|ImpactDspTests:2/3|ImpactDspTests:3/3" }
+          - { folder: Saturator, juce: JUCE_PATH, targets: saturator_tests saturator_plugin_tests, run: "saturator_tests|saturator_plugin_tests:1/2|saturator_plugin_tests:2/2" }
+          - { folder: Cycle, juce: JUCE_PATH, targets: cycle_tests cycle_plugin_tests, run: "cycle_tests:.|cycle_plugin_tests" }
+          - { folder: Dispersion, juce: PHASESMITH_JUCE_PATH, targets: phasesmith_core_tests phasesmith_plugin_tests waveform_trigger_test, run: "phasesmith_core_tests|phasesmith_plugin_tests:picture.png|waveform_trigger_test" }
+          - { folder: FoldClipper, juce: LTC_JUCE_PATH, targets: low_taper_tests low_taper_plugin_tests low_taper_scope_tests low_taper_jitter_tests LowTaperClipper_VST3, run: "low_taper_tests|low_taper_plugin_tests|low_taper_scope_tests|low_taper_jitter_tests" }
+    defaults:
+      run:
+        shell: bash
+        working-directory: source/${{ matrix.folder }}
+    steps:
+      - name: Get private source
+        if: inputs.only == '' || inputs.only == matrix.folder
+        uses: actions/checkout@v4
+        with:
+          repository: IonlyDJonVinyl/peppy-plugins-source
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOURCE_KEY }}
+          persist-credentials: false
+          path: source
+      - name: No source lines in public compiler messages
+        if: inputs.only == '' || inputs.only == matrix.folder
+        shell: bash
+        run: if [ "$RUNNER_OS" = macOS ]; then echo "CXXFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; echo "CFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; fi
+      - uses: actions/checkout@v7
+        if: inputs.only == '' || inputs.only == matrix.folder
+        with:
+          repository: juce-framework/JUCE
+          ref: 29396c22c93392d6738e021b83196283d6e4d850 # 8.0.12
+          path: JUCE
+      - name: Build
+        if: inputs.only == '' || inputs.only == matrix.folder
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 "-D${{ matrix.juce }}=$GITHUB_WORKSPACE/JUCE"
+          cmake --build build --parallel 4 --target ${{ matrix.targets }} -- -k 0
+      - name: Test
+        if: inputs.only == '' || inputs.only == matrix.folder
+        env: { RUN: "${{ matrix.run }}" }
+        run: |
+          mkdir -p results; n=0; IFS='|'
+          for one in $RUN; do
+            name="${one%%:*}"; option=""; [ "$one" = "$name" ] || option="${one#*:}"; n=$((n + 1))
+            exe=$(find build -type f -perm +111 -name "$name" | head -1)
+            [ -n "$exe" ] || { echo "== $one: not built"; exit 1; }
+            ( code=0; echo "$one" > "results/$n.name"; if [ -n "$option" ]; then "$exe" "$option"; else "$exe"; fi > "results/$n.txt" 2>&1 || code=$?; echo $code > "results/$n.code" ) &
+          done
+          wait; bad=0; [ "$(ls results/*.code | wc -l)" -eq $n ] || { echo "a part gave no result"; bad=1; }
+          for c in results/*.code; do
+            f="${c%.code}"; code=$(cat "$c"); echo "== $(cat "$f.name"): exit $code"; [ "$code" = 0 ] || bad=1
+            grep -i -E 'FAIL|assert|exception' "$f.txt" | head -40 || true; tail -4 "$f.txt"
+          done
+          exit $bad

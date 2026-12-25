@@ -1,0 +1,68 @@
+name: Check the Mac updates
+
+# Reads the updater script from the PRIVATE repo IonlyDJonVinyl/peppy-plugins-source. Read AGENTS.md first.
+# Installs an older Mac release and lets the real updater replace it with the files of a published release.
+# Only the dialogs are answered automatically; the download, checksum, signature and swap are real.
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: "Branch, tag or commit in peppy-plugins-source (for the updater script)", required: true }
+      version: { description: Version to update to, required: true }
+      from: { description: Older release with macOS files, default: v1.0.1 }
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ inputs.version }}
+      FROM: ${{ inputs.from }}
+    steps:
+      - name: Get private source
+        uses: actions/checkout@v4
+        with:
+          repository: IonlyDJonVinyl/peppy-plugins-source
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOURCE_KEY }}
+          persist-credentials: false
+          path: source
+      - name: No source lines in public compiler messages
+        shell: bash
+        run: if [ "$RUNNER_OS" = macOS ]; then echo "CXXFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; echo "CFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; fi
+      - name: Install the older release
+        run: |
+          gh release download "$FROM" --pattern 'PEPPY-Essentials-*-macOS-Universal.zip' --dir old
+          ditto -x -k old/*.zip old/files
+          mkdir -p ~/Library/Audio/Plug-Ins/VST3 ~/Library/Audio/Plug-Ins/Components
+          cp -R old/files/*.vst3 ~/Library/Audio/Plug-Ins/VST3/; cp -R old/files/*.component ~/Library/Audio/Plug-Ins/Components/
+      - name: Update every plugin
+        run: |
+          mkdir stubs; printf '#!/bin/sh\necho "$*" >> "$SAID"\n' > stubs/osascript; cp stubs/osascript stubs/open; chmod +x stubs/*
+          version_of() { plutil -extract CFBundleShortVersionString raw "$1/Contents/Info.plist"; }
+          bad=0; count=0
+          for bundle in ~/Library/Audio/Plug-Ins/VST3/PEPPY*.vst3; do
+            product=$(basename "$bundle" .vst3); before=$(version_of "$bundle"); export SAID="$RUNNER_TEMP/said-$count"
+            PATH="$PWD/stubs:$PATH" sh source/updater/mac-update.sh "$bundle" "$VERSION" "$GITHUB_REPOSITORY" "$product" 999999; code=$?
+            for copy in "$bundle" ~/Library/Audio/Plug-Ins/Components/"$product.component"; do
+              [ -d "$copy" ] || continue
+              count=$((count + 1)); now=$(version_of "$copy"); ok=ok
+              [ "$code" = 0 ] && [ "$now" = "$VERSION" ] && codesign --verify --deep --strict "$copy" || { ok=FAILED; bad=1; cat "$SAID"; }
+              echo "$ok  $(basename "$copy")  $before -> $now"
+            done
+          done
+          ls ~/Library/Audio/Plug-Ins/VST3 ~/Library/Audio/Plug-Ins/Components
+          [ -z "$(find ~/Library/Audio/Plug-Ins -name '*.peppy-*')" ] || { echo "left-over files"; bad=1; }
+          [ "$count" = 12 ] || { echo "expected 12 copies, saw $count"; bad=1; }
+          [ $bad = 0 ] || { cat ~/Library/Logs/PEPPY-update.log; exit 1; }
+      - name: Check the updated Audio Units
+        run: |
+          for unit in ~/Library/Audio/Plug-Ins/Components/PEPPY*.component; do
+            get() { plutil -extract "AudioComponents.0.$1" raw "$unit/Contents/Info.plist"; }
+            auval -v "$(get type)" "$(get subtype)" "$(get manufacturer)" > result.txt 2>&1 || { tail -30 result.txt; exit 1; }
+            grep "AU VALIDATION SUCCEEDED" result.txt && basename "$unit"
+          done

@@ -1,0 +1,126 @@
+# Builds from the PRIVATE repo IonlyDJonVinyl/peppy-plugins-source. Only finished plug-ins leave this workflow.
+# Read AGENTS.md before changing anything here. Never add push or pull_request triggers.
+name: macOS
+
+# Builds the eight plugins for Intel and Apple silicon and checks them in a real host. The updater relies on the
+# file names, the .sha256 files and the layout of the zips.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag or commit in the private source repo to build"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  updater:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - name: Get private source
+        uses: actions/checkout@v4
+        with:
+          repository: IonlyDJonVinyl/peppy-plugins-source
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOURCE_KEY }}
+          persist-credentials: false
+          path: source
+      - name: No source lines in public compiler messages
+        shell: bash
+        run: if [ "$RUNNER_OS" = macOS ]; then echo "CXXFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; echo "CFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; fi
+      - run: sh source/updater/test-mac-update.sh
+
+  plugin:
+    name: ${{ matrix.name }}
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Dispersion, folder: Dispersion, target: PhaseSmith, juce: PHASESMITH_JUCE_PATH, au: true, extra: -DPHASESMITH_BUILD_TESTS=OFF }
+          - { name: Fold Clipper, folder: FoldClipper, target: LowTaperClipper, juce: LTC_JUCE_PATH, au: true, extra: -DLTC_BUILD_TESTS=OFF }
+          - { name: Cycle, folder: Cycle, target: PeppyCycle, juce: JUCE_PATH, au: true }
+          - { name: Saturator, folder: Saturator, target: PeppySaturator, juce: JUCE_PATH, au: true }
+          - { name: Equalizer, folder: Equalizer, target: PeppyEqualizer, juce: EQ_JUCE_PATH, au: false }
+          - { name: Impact, folder: Impact, target: PeppyImpact, juce: IMPACT_JUCE_DIR, au: false }
+          - { name: Prism, folder: Prism, target: PeppyPrism, juce: JUCE_DIR, au: false }
+          - { name: RingDuck, folder: RingDuck, target: PeppyRingDuck, juce: RINGDUCK_JUCE_DIR, au: false }
+    defaults:
+      run:
+        shell: bash
+        working-directory: source/${{ matrix.folder }}
+    env:
+      PRODUCT: PEPPY ${{ matrix.name }}
+      BUILT: build/${{ matrix.target }}_artefacts/Release
+    steps:
+      - name: Get private source
+        uses: actions/checkout@v4
+        with:
+          repository: IonlyDJonVinyl/peppy-plugins-source
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOURCE_KEY }}
+          persist-credentials: false
+          path: source
+      - name: No source lines in public compiler messages
+        shell: bash
+        run: if [ "$RUNNER_OS" = macOS ]; then echo "CXXFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; echo "CFLAGS=-fno-caret-diagnostics" >> "$GITHUB_ENV"; fi
+      - uses: actions/checkout@v7
+        with:
+          repository: juce-framework/JUCE
+          ref: 29396c22c93392d6738e021b83196283d6e4d850 # 8.0.12
+          path: JUCE
+      - name: Configure
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 "-D${{ matrix.juce }}=$GITHUB_WORKSPACE/JUCE" ${{ matrix.extra }}
+      - name: Build
+        run: cmake --build build --parallel 4 --target ${{ matrix.target }}_VST3 ${{ matrix.au && format('{0}_AU', matrix.target) || '' }} -- -k 0
+      - name: Pack
+        run: |
+          version=$(sed -n 's/^ *project *([A-Za-z]* *VERSION *\([0-9.]*\).*/\1/p' CMakeLists.txt | head -1)
+          [ -n "$version" ] || version=$(plutil -extract CFBundleShortVersionString raw "$BUILT/VST3/$PRODUCT.vst3/Contents/Info.plist")
+          mkdir package; cp -R "$BUILT/VST3/$PRODUCT.vst3" package/
+          if [ "${{ matrix.au }}" = true ]; then cp -R "$BUILT/AU/$PRODUCT.component" package/; fi
+          for item in package/PEPPY*; do
+            lipo "$item/Contents/MacOS/$PRODUCT" -verify_arch arm64 x86_64
+            test "$(plutil -extract CFBundleShortVersionString raw "$item/Contents/Info.plist")" = "$version"
+            codesign --force --deep --sign - "$item"; codesign --verify --deep --strict "$item"
+          done
+          cp assets/fonts/OFL-Manrope.txt package/
+          {
+            echo "$PRODUCT FOR MAC (Apple chips and Intel, macOS 11 or later)"; echo
+            echo "1. Close your DAW."
+            echo "2. In Finder choose Go > Go to Folder, paste the path and copy the file into it:"
+            echo "   $PRODUCT.vst3 to ~/Library/Audio/Plug-Ins/VST3"
+            if [ "${{ matrix.au }}" = true ]; then echo "   $PRODUCT.component to ~/Library/Audio/Plug-Ins/Components (Logic, GarageBand)"; fi
+            echo "3. Apple has not checked this version, so macOS blocks it at first."
+            echo "   Open Terminal, paste this line and press Return:"; echo
+            echo "   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins"; echo
+            echo "4. Open your DAW and let it scan for plugins."; echo
+            echo "The plugin tells you when there is a new version and can install it for you."
+          } > package/INSTALL-MAC.txt
+          zip="${PRODUCT// /-}-v$version-macOS-Universal.zip"
+          ditto -c -k package "$zip"; shasum -a 256 "$zip" > "$zip.sha256"; cat "$zip.sha256"
+      - name: Check the VST3 in a host
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/pluginval.zip" https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip
+          ditto -x -k "$RUNNER_TEMP/pluginval.zip" "$RUNNER_TEMP"
+          "$RUNNER_TEMP/pluginval.app/Contents/MacOS/pluginval" --strictness-level 5 --timeout-ms 120000 --validate "$PWD/package/$PRODUCT.vst3"
+      - name: Check the Audio Unit with Apple's own tool
+        if: matrix.au
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components; cp -R "package/$PRODUCT.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar 2>/dev/null || true
+          get() { plutil -extract "AudioComponents.0.$1" raw "package/$PRODUCT.component/Contents/Info.plist"; }
+          auval -v "$(get type)" "$(get subtype)" "$(get manufacturer)" | tail -25
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.folder }}-macOS
+          path: source/${{ matrix.folder }}/PEPPY-*-macOS-Universal.zip*
+          if-no-files-found: error
