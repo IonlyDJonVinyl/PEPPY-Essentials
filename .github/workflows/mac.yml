@@ -2,7 +2,7 @@
 # Read AGENTS.md before changing anything here. Never add push or pull_request triggers.
 name: macOS
 
-# Builds the eight plugins for Intel and Apple silicon and checks them in a real host. The updater relies on the
+# Builds the ten plugins for Intel and Apple silicon and checks them in a real host. The updater relies on the
 # file names, the .sha256 files and the layout of the zips.
 on:
   workflow_dispatch:
