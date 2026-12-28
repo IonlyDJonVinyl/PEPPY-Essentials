@@ -15,13 +15,18 @@ permissions:
 
 jobs:
   update:
+    name: ${{ matrix.how }}
     runs-on: macos-15
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { how: [one by one, all together] }     # all together: a click in one plugin updates the others and adds the new ones
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       VERSION: ${{ inputs.version }}
       FROM: ${{ inputs.from }}
+      HOW: ${{ matrix.how }}
     steps:
       - name: Get private source
         uses: actions/checkout@v4
@@ -38,6 +43,12 @@ jobs:
         run: |
           gh release download "$FROM" --pattern 'PEPPY-Essentials-*-macOS-Universal.zip' --dir old
           ditto -x -k old/*.zip old/files
+          if [ "$HOW" = "all together" ]; then      # with the installer of the ZIP, on files that macOS would block
+            sed "s/@VERSION@/$FROM/g" source/updater/install-mac.sh > old/files/install.sh
+            xattr -w com.apple.quarantine "0083;00000000;Safari;" old/files/*.vst3 old/files/*.component
+            sh old/files/install.sh; ls ~/Library/Audio/Plug-Ins/VST3 ~/Library/Audio/Plug-Ins/Components
+            [ -z "$(xattr -r ~/Library/Audio/Plug-Ins | grep quarantine)" ]; exit
+          fi
           mkdir -p ~/Library/Audio/Plug-Ins/VST3 ~/Library/Audio/Plug-Ins/Components
           cp -R old/files/*.vst3 ~/Library/Audio/Plug-Ins/VST3/; cp -R old/files/*.component ~/Library/Audio/Plug-Ins/Components/
       - name: Update every plugin
@@ -45,6 +56,19 @@ jobs:
           mkdir stubs; printf '#!/bin/sh\necho "$*" >> "$SAID"\n' > stubs/osascript; cp stubs/osascript stubs/open; chmod +x stubs/*
           version_of() { plutil -extract CFBundleShortVersionString raw "$1/Contents/Info.plist"; }
           bad=0; count=0
+          if [ "$HOW" = "all together" ]; then
+            printf '#!/bin/sh\necho "$*" >> "$SAID"\ncase $* in *"Add them"*) echo "button returned:Add them, gave up:false";; *"All "*Essentials*) echo "button returned:$(echo "$*" | grep -o "All [0-9]* Essentials" | head -1), gave up:false";; esac\n' > stubs/osascript
+            export SAID="$RUNNER_TEMP/said"; had=$(ls -d ~/Library/Audio/Plug-Ins/*/PEPPY* | wc -l)
+            PATH="$PWD/stubs:$PATH" sh source/updater/mac-update.sh "$HOME/Library/Audio/Plug-Ins/VST3/PEPPY Prism.vst3" "$VERSION" "$GITHUB_REPOSITORY" "PEPPY Prism" 999999 || bad=1
+            gh release download "v$VERSION" --pattern 'PEPPY-Essentials-*-macOS-Universal.zip' --dir new; ditto -x -k new/*.zip new/files
+            for want in new/files/*.vst3 new/files/*.component; do
+              name=$(basename "$want"); case $name in *.vst3) copy=~/Library/Audio/Plug-Ins/VST3/$name;; *) copy=~/Library/Audio/Plug-Ins/Components/$name;; esac
+              if [ "$(version_of "$copy")" = "$VERSION" ] && codesign --verify --deep --strict "$copy" && diff -r "$want" "$copy"; then echo "ok  $name"; count=$((count + 1)); else echo "FAILED  $name"; bad=1; fi
+            done
+            echo "$had files before, $count after"; cat "$SAID" | grep -o "Update only.*\|You do not have.*\|Version .* installed" || true
+            [ -z "$(find ~/Library/Audio/Plug-Ins -name '*.peppy-*')" ] || { echo "left-over files"; bad=1; }
+            [ $bad = 0 ] || { cat ~/Library/Logs/PEPPY-update.log; exit 1; }; exit
+          fi
           for bundle in ~/Library/Audio/Plug-Ins/VST3/PEPPY*.vst3; do
             product=$(basename "$bundle" .vst3); before=$(version_of "$bundle"); export SAID="$RUNNER_TEMP/said-$count"
             PATH="$PWD/stubs:$PATH" sh source/updater/mac-update.sh "$bundle" "$VERSION" "$GITHUB_REPOSITORY" "$product" 999999; code=$?
