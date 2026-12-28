@@ -27,6 +27,8 @@ jobs:
           - { folder: Impact, juce: IMPACT_JUCE_DIR, targets: ImpactDspTests, run: "ImpactDspTests:1/3|ImpactDspTests:2/3|ImpactDspTests:3/3" }
           - { folder: Saturator, juce: JUCE_PATH, targets: saturator_tests saturator_plugin_tests, run: "saturator_tests|saturator_plugin_tests:1/2|saturator_plugin_tests:2/2" }
           - { folder: Cycle, juce: JUCE_PATH, targets: cycle_tests cycle_plugin_tests, run: "cycle_tests:.|cycle_plugin_tests" }
+          - { folder: Crest, juce: JUCE_PATH, targets: crest_tests crest_plugin_tests, run: "crest_tests:44100|crest_tests:48000|crest_tests:96000|crest_tests:192000|crest_tests:rest|crest_plugin_tests|crest_plugin_tests:rules" }
+          - { folder: Glance, juce: JUCE_PATH, targets: glance_tests glance_plugin_tests, run: "glance_tests|glance_plugin_tests:sound|glance_plugin_tests:colour|glance_plugin_tests:bar|glance_plugin_tests:kept|glance_plugin_tests:window|glance_plugin_tests:silence" }
           - { folder: Dispersion, juce: PHASESMITH_JUCE_PATH, targets: phasesmith_core_tests phasesmith_plugin_tests waveform_trigger_test, run: "phasesmith_core_tests|phasesmith_plugin_tests:picture.png|waveform_trigger_test" }
           - { folder: FoldClipper, juce: LTC_JUCE_PATH, targets: low_taper_tests low_taper_plugin_tests low_taper_scope_tests low_taper_jitter_tests LowTaperClipper_VST3, run: "low_taper_tests|low_taper_plugin_tests|low_taper_scope_tests|low_taper_jitter_tests" }
     defaults:

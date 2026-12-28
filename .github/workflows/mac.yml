@@ -52,6 +52,8 @@ jobs:
           - { name: Impact, folder: Impact, target: PeppyImpact, juce: IMPACT_JUCE_DIR, au: false }
           - { name: Prism, folder: Prism, target: PeppyPrism, juce: JUCE_DIR, au: false }
           - { name: RingDuck, folder: RingDuck, target: PeppyRingDuck, juce: RINGDUCK_JUCE_DIR, au: false }
+          - { name: Crest, folder: Crest, target: PeppyCrest, juce: JUCE_PATH, au: true }
+          - { name: Glance, folder: Glance, target: PeppyGlance, juce: JUCE_PATH, au: true }
     defaults:
       run:
         shell: bash
