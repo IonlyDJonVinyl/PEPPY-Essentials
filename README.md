@@ -3,14 +3,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Essentials-v1.3.0-Windows-x64.zip"><img src="docs/images/download-windows.png" alt="Download all ten for Windows" height="46"></a>
+  <a href="https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Essentials-v1.3.1-Windows-x64.zip"><img src="docs/images/download-windows.png" alt="Download all ten for Windows" height="46"></a>
   &nbsp;
-  <a href="https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Essentials-v1.3.0-macOS-Universal.zip"><img src="docs/images/download-mac.png" alt="Download all ten for Mac" height="46"></a>
+  <a href="https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Essentials-v1.3.1-macOS-Universal.zip"><img src="docs/images/download-mac.png" alt="Download all ten for Mac" height="46"></a>
 </p>
 
 PEPPY Essentials are ten audio effects for Windows and Mac that belong together. They look
 the same, work the same and share one version, so once you know one of them you know them all.
-Every plugin shows what it does to your sound while it does it. Version 1.3.0, free to download.
+Every plugin shows what it does to your sound while it does it. Version 1.3.1, free to download.
 
 ## The plugins
 
@@ -23,7 +23,7 @@ Every plugin shows what it does to your sound while it does it. Version 1.3.0, f
 **Dispersion**<br>
 Smears the phase around one frequency. Kicks get a laser-like zap and basses get longer, while the balance of the sound stays the same.
 
-[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Dispersion-v1.3.0-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Dispersion-v1.3.0-macOS-Universal.zip) · [More](plugins/dispersion/README.md)
+[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Dispersion-v1.3.1-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Dispersion-v1.3.1-macOS-Universal.zip) · [More](plugins/dispersion/README.md)
 
 </td>
 <td width="50%" valign="top">
@@ -33,7 +33,7 @@ Smears the phase around one frequency. Kicks get a laser-like zap and basses get
 **Fold Clipper**<br>
 Clips peaks without losing the detail that rides on top of them. What a hard clipper throws away is folded back in under the ceiling.
 
-[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Fold-Clipper-v1.3.0-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Fold-Clipper-v1.3.0-macOS-Universal.zip) · [More](plugins/fold-clipper/README.md)
+[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Fold-Clipper-v1.3.1-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Fold-Clipper-v1.3.1-macOS-Universal.zip) · [More](plugins/fold-clipper/README.md)
 
 </td>
 </tr>
@@ -45,7 +45,7 @@ Clips peaks without losing the detail that rides on top of them. What a hard cli
 **Cycle**<br>
 Cuts the sound at every wave and repeats the pieces. From an extra octave to torn-up bass, following the note you play.
 
-[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Cycle-v1.3.0-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Cycle-v1.3.0-macOS-Universal.zip) · [More](plugins/cycle/README.md)
+[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Cycle-v1.3.1-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Cycle-v1.3.1-macOS-Universal.zip) · [More](plugins/cycle/README.md)
 
 </td>
 <td width="50%" valign="top">
@@ -55,7 +55,7 @@ Cuts the sound at every wave and repeats the pieces. From an extra octave to tor
 **Saturator**<br>
 Thirteen kinds of saturation, from gentle tape to bit crushing, on the full sound or on up to six bands.
 
-[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Saturator-v1.3.0-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Saturator-v1.3.0-macOS-Universal.zip) · [More](plugins/saturator/README.md)
+[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Saturator-v1.3.1-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Saturator-v1.3.1-macOS-Universal.zip) · [More](plugins/saturator/README.md)
 
 </td>
 </tr>
@@ -67,7 +67,7 @@ Thirteen kinds of saturation, from gentle tape to bit crushing, on the full soun
 **Equalizer**<br>
 A full-window EQ that also ducks for a vocal and turns down harsh resonances. Click a band and its controls pop up next to it.
 
-[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Equalizer-v1.3.0-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Equalizer-v1.3.0-macOS-Universal.zip) · [More](plugins/equalizer/README.md)
+[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Equalizer-v1.3.1-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Equalizer-v1.3.1-macOS-Universal.zip) · [More](plugins/equalizer/README.md)
 
 </td>
 <td width="50%" valign="top">
@@ -77,7 +77,7 @@ A full-window EQ that also ducks for a vocal and turns down harsh resonances. Cl
 **Impact**<br>
 Shapes attack, punch, body and tail on their own, on the full sound or on up to six bands.
 
-[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Impact-v1.3.0-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Impact-v1.3.0-macOS-Universal.zip) · [More](plugins/impact/README.md)
+[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Impact-v1.3.1-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Impact-v1.3.1-macOS-Universal.zip) · [More](plugins/impact/README.md)
 
 </td>
 </tr>
@@ -89,7 +89,7 @@ Shapes attack, punch, body and tail on their own, on the full sound or on up to 
 **Prism**<br>
 Stereo width per band with a clear picture of where the sound sits. Makes new width too, even from mono.
 
-[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Prism-v1.3.0-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Prism-v1.3.0-macOS-Universal.zip) · [More](plugins/prism/README.md)
+[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Prism-v1.3.1-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Prism-v1.3.1-macOS-Universal.zip) · [More](plugins/prism/README.md)
 
 </td>
 <td width="50%" valign="top">
@@ -99,7 +99,7 @@ Stereo width per band with a clear picture of where the sound sits. Makes new wi
 **RingDuck**<br>
 Sidechain ducking that makes exactly enough room for the kick. Pick a preset, route the kick and go.
 
-[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-RingDuck-v1.3.0-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-RingDuck-v1.3.0-macOS-Universal.zip) · [More](plugins/ringduck/README.md)
+[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-RingDuck-v1.3.1-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-RingDuck-v1.3.1-macOS-Universal.zip) · [More](plugins/ringduck/README.md)
 
 </td>
 </tr>
@@ -111,7 +111,7 @@ Sidechain ducking that makes exactly enough room for the kick. Pick a preset, ro
 **Crest**<br>
 Makes every half wave of a kick, 808 or bass as loud as it can be, each by itself. The tail stays full, right up to the ceiling, without clipping.
 
-[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Crest-v1.3.0-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Crest-v1.3.0-macOS-Universal.zip) · [More](plugins/crest/README.md)
+[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Crest-v1.3.1-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Crest-v1.3.1-macOS-Universal.zip) · [More](plugins/crest/README.md)
 
 </td>
 <td width="50%" valign="top">
@@ -121,7 +121,7 @@ Makes every half wave of a kick, 808 or bass as loud as it can be, each by itsel
 **Glance**<br>
 Shows your sound while you make it: wave, spectrogram, spectrum, loudness and stereo in one window.
 
-[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Glance-v1.3.0-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.0/PEPPY-Glance-v1.3.0-macOS-Universal.zip) · [More](plugins/glance/README.md)
+[Windows](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Glance-v1.3.1-Windows-x64.zip) · [Mac](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Glance-v1.3.1-macOS-Universal.zip) · [More](plugins/glance/README.md)
 
 </td>
 </tr>
@@ -135,16 +135,18 @@ Shows your sound while you make it: wave, spectrogram, spectrum, loudness and st
 - **Presets** to start from in all ten, and your own next to them
 - **Up to six bands** in Impact, Prism, RingDuck and Saturator, with your crossovers kept when you add one
 - **Light on your computer.** A window with nothing to show costs next to nothing
-- **Updates from inside the plugin.** It tells you when there is a new version, and installs it if you say so
+- **Updates from inside the plugin.** It tells you when there is a new version, and installs it if you say so, for that plugin or for all your Essentials at once
 
 ## Install
 
-- **Windows:** extract the ZIP and copy each complete `.vst3` folder to `C:\Program Files\Common Files\VST3`.
-- **macOS:** copy the VST3 to `~/Library/Audio/Plug-Ins/VST3` and the component, if there is one, to `~/Library/Audio/Plug-Ins/Components`. Apple has not checked these builds, so macOS blocks them at first: run `xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins` once in Terminal.
+- **Windows, all ten:** extract the ZIP and start `Install PEPPY Essentials.exe`. It puts them in place, or updates the ones you have. Windows may say it does not know the program: choose **More info**, then **Run anyway**.
+- **Windows, one plugin:** extract the ZIP and copy the complete `.vst3` folder to `C:\Program Files\Common Files\VST3`.
+- **Mac, all ten:** open Terminal, type `sh` and a space, drag `install.sh` from the extracted ZIP into the window and press Return.
+- **Mac, one plugin:** copy the VST3 to `~/Library/Audio/Plug-Ins/VST3` and the component, if there is one, to `~/Library/Audio/Plug-Ins/Components`. Apple has not checked these builds, so macOS blocks them at first: run `xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins` once in Terminal.
 - Rescan plugins in your DAW.
 
 Windows 10 or 11 (64-bit), or macOS 11 and newer on Apple and Intel, and a DAW that loads VST3 or AU plugins.
-Every download has a `.sha256` file next to it on the [release page](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/tag/v1.3.0), to check that it arrived whole.
+Every download has a `.sha256` file next to it on the [release page](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/tag/v1.3.1), to check that it arrived whole.
 
 ## More from PEPPY
 
