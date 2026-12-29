@@ -8,10 +8,10 @@ A full-window EQ that also ducks for a vocal and turns down harsh resonances. Cl
 - Sidechain duck makes room only on the frequencies the vocal uses
 - Finds and softens ringing and harsh frequencies while they happen
 
-**Version 1.3.2**
+**Version 1.3.3**, unchanged since 1.3.2
 
-- Windows (64-bit): [ZIP](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.2/PEPPY-Equalizer-v1.3.2-Windows-x64.zip) · [SHA-256](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.2/PEPPY-Equalizer-v1.3.2-Windows-x64.zip.sha256)
-- macOS 11+: [ZIP](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.2/PEPPY-Equalizer-v1.3.2-macOS-Universal.zip) · [SHA-256](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.2/PEPPY-Equalizer-v1.3.2-macOS-Universal.zip.sha256)
+- Windows (64-bit): [ZIP](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.3/PEPPY-Equalizer-v1.3.3-Windows-x64.zip) · [SHA-256](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.3/PEPPY-Equalizer-v1.3.3-Windows-x64.zip.sha256)
+- macOS 11+: [ZIP](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.3/PEPPY-Equalizer-v1.3.3-macOS-Universal.zip) · [SHA-256](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.3/PEPPY-Equalizer-v1.3.3-macOS-Universal.zip.sha256)
 
 Copy the complete `PEPPY Equalizer.vst3` folder to `C:\Program Files\Common Files\VST3` and rescan plugins in your DAW. On a Mac, follow the [install steps](../../README.md#install).
 
