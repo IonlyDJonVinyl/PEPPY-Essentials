@@ -8,10 +8,10 @@ Stereo width per band with a clear picture of where the sound sits. Makes new wi
 - Mono bass, mono safe and rotation
 - Hear mono or only the sides with one click
 
-**Version 1.3.1**
+**Version 1.3.2**
 
-- Windows (64-bit): [ZIP](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Prism-v1.3.1-Windows-x64.zip) · [SHA-256](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Prism-v1.3.1-Windows-x64.zip.sha256)
-- macOS 11+: [ZIP](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Prism-v1.3.1-macOS-Universal.zip) · [SHA-256](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.1/PEPPY-Prism-v1.3.1-macOS-Universal.zip.sha256)
+- Windows (64-bit): [ZIP](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.2/PEPPY-Prism-v1.3.2-Windows-x64.zip) · [SHA-256](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.2/PEPPY-Prism-v1.3.2-Windows-x64.zip.sha256)
+- macOS 11+: [ZIP](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.2/PEPPY-Prism-v1.3.2-macOS-Universal.zip) · [SHA-256](https://github.com/IonlyDJonVinyl/PEPPY-Essentials/releases/download/v1.3.2/PEPPY-Prism-v1.3.2-macOS-Universal.zip.sha256)
 
 Copy the complete `PEPPY Prism.vst3` folder to `C:\Program Files\Common Files\VST3` and rescan plugins in your DAW. On a Mac, follow the [install steps](../../README.md#install).
 

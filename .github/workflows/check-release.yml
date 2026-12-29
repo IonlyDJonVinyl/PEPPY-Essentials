@@ -69,6 +69,7 @@ jobs:
             [ -z "$(find ~/Library/Audio/Plug-Ins -name '*.peppy-*')" ] || { echo "left-over files"; bad=1; }
             [ $bad = 0 ] || { cat ~/Library/Logs/PEPPY-update.log; exit 1; }; exit
           fi
+          had=$(ls -d ~/Library/Audio/Plug-Ins/*/PEPPY* | wc -l | tr -d " ")
           for bundle in ~/Library/Audio/Plug-Ins/VST3/PEPPY*.vst3; do
             product=$(basename "$bundle" .vst3); before=$(version_of "$bundle"); export SAID="$RUNNER_TEMP/said-$count"
             PATH="$PWD/stubs:$PATH" sh source/updater/mac-update.sh "$bundle" "$VERSION" "$GITHUB_REPOSITORY" "$product" 999999; code=$?
@@ -81,7 +82,7 @@ jobs:
           done
           ls ~/Library/Audio/Plug-Ins/VST3 ~/Library/Audio/Plug-Ins/Components
           [ -z "$(find ~/Library/Audio/Plug-Ins -name '*.peppy-*')" ] || { echo "left-over files"; bad=1; }
-          [ "$count" = 12 ] || { echo "expected 12 copies, saw $count"; bad=1; }
+          [ "$count" = "$had" ] && [ "$had" -ge 12 ] || { echo "expected $had copies, saw $count"; bad=1; }
           [ $bad = 0 ] || { cat ~/Library/Logs/PEPPY-update.log; exit 1; }
       - name: Check the updated Audio Units
         run: |
